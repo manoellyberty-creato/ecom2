@@ -1,0 +1,23 @@
+@import url(font.css);
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+button {
+  font-family: bai;
+  font-weight: bold;
+}
+p {
+  font-family: bai;
+}
+h1 {
+  font-family: bai;
+}
+h2 {
+  font-family: bai;
+}
+nav {
+  font-family: bai;
+}

@@ -3,21 +3,17 @@ import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 
 const route = useRoute();
-const data = ref([]);
 const loading = ref(true);
 const error = ref(null);
 const prod = ref(null);
-const url = "https://dummyjson.com/products";
+const url = `https://dummyjson.com/products/${route.params.id}`;
 
 async function loadProducts() {
   try {
     const response = await fetch(url);
     const result = await response.json();
     console.log(result);
-    data.value = result.products;
-    console.log(data.value);
-    prod.value = data.value.find((p) => p.id === Number(route.params.id));
-    console.log("kjfkjhkfjhskjf", prod.value);
+    prod.value = result;
   } catch (err) {
     error.value = err.message;
   }
@@ -30,7 +26,6 @@ onMounted(() => {
 const emit = defineEmits(["add-to-cart"]);
 
 function addCart() {
-  console.log("treejureniunv");
   if (prod.value) {
     emit("add-to-cart", prod.value);
   } else {
@@ -38,48 +33,6 @@ function addCart() {
   }
 }
 </script>
-
-<!-- <template>
-  <div class="details-page">
-    <div v-if="loading" class="loader">Chargement du produit...</div>
-    
-    <div v-else-if="prod" class="product-container">
-      <div class="image-section">
-        <div class="badge-discount">-{{ Math.round(prod.discountPercentage) }}%</div>
-        <img :src="prod.thumbnail" :alt="prod.title" class="main-image"/>
-      </div>
-
-      <div class="info-section">
-        <nav class="breadcrumb">{{ prod.category }} / {{ prod.brand }}</nav>
-        <h1>{{ prod.title }}</h1>
-        
-        <div class="rating">
-          <span class="stars">⭐ {{ prod.rating }}</span>
-          <span class="stock" :class="{ 'low-stock': prod.stock < 10 }">
-            {{ prod.stock }} en stock
-          </span>
-        </div>
-
-        <p class="description">{{ prod.description }}</p>
-
-        <div class="price-container">
-          <span class="current-price">{{ prod.price }} $</span>
-        </div>
-
-        <div class="actions">
-          <button @click="addCart" class="add-btn">
-            🛒 Ajouter au panier
-          </button>
-          <button @click="$router.back()" class="back-link">
-            Retour aux produits
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div v-else class="error-msg">Produit non trouvé</div>
-  </div>
-</template> -->
 
 <template>
   <div class="details-page">
@@ -91,6 +44,7 @@ function addCart() {
         <p class="price">${{ prod.price }}</p>
         <p>
           <strong>{{ prod.stock }} in stock</strong>
+          ⭐{{ prod.rating }}
         </p>
 
         <div class="color-picker">
@@ -119,130 +73,6 @@ function addCart() {
 </template>
 
 <style scoped>
-/* .details-page {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 20px;
-  font-family: 'Inter', sans-serif;
-}
-
-.product-container {
-  display: flex;
-  gap: 50px;
-  background: white;
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-}
-
-.image-section {
-  flex: 1;
-  position: relative;
-}
-
-.main-image {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.badge-discount {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #ff4757;
-  color: white;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-weight: bold;
-  z-index: 1;
-}
-
-.info-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.breadcrumb {
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  color: #aeb4b7;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-}
-
-h1 {
-  font-size: 2rem;
-  color: #2d3436;
-  margin-bottom: 15px;
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.stars {
-  background: #f1f2f6;
-  padding: 4px 10px;
-  border-radius: 5px;
-  font-weight: bold;
-}
-
-.stock {
-  font-size: 0.9rem;
-  color: #2ed573;
-}
-
-.low-stock { color: #ffa502; }
-
-.description {
-  
-}
-
-.current-price {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #2d3436;
-  display: block;
-  margin-bottom: 30px;
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.add-btn {
-  background: #42b983;
-  color: white;
-  border: none;
-  padding: 18px;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.add-btn:hover {
-  background: #3aa876;
-  transform: translateY(-2px);
-}
-
-
-
-@media (max-width: 768px) {
-  .product-container {
-    flex-direction: column;
-    padding: 15px;
-  }
-} */
 
 .master-container {
   display: flex;
@@ -250,6 +80,8 @@ h1 {
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-width: 100%; 
+  margin: 10px;    
 }
 
 .info-card {
@@ -288,10 +120,11 @@ h1 {
 }
 .close-btn {
   border: none;
-  background-color: #fff;
-  font-size: xx-large;
-  margin-right: 750px;
-  margin-bottom: 20px;
+  background-color: transparent;
+  font-size: 1.5rem;
+  align-self: flex-start; 
+  margin-bottom: 10px;
+  cursor: pointer;
 }
 .price {
   font-size: xx-large;
@@ -309,4 +142,32 @@ h1 {
   color: #636e72;
   margin-bottom: 30px;
 }
+@media (max-width: 900px) {
+  .master-container {
+    flex-direction: column-reverse; 
+  }
+
+  .image-block {
+    width: 100%;
+    height: 300px; 
+  }
+
+  .info-card {
+    padding: 20px; 
+  }
+
+  .info-card h1 {
+    font-size: 1.8rem; 
+  }
+
+  .price {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .close-btn {
+    margin-right: 0; 
+  }
+}
+
 </style>

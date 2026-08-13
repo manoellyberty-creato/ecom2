@@ -44,7 +44,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Fond de page gris très clair pour faire ressortir les cartes blanches */
 .products-page {
   background-color: #f0f2f5; 
   min-height: 100vh;
@@ -58,23 +57,20 @@ onMounted(() => {
 
 .page-header h1 {
   font-size: 2.2rem;
-  color: #1a1a1a; /* Gris très foncé presque noir */
+  color: #1a1a1a; 
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -1px;
 }
 
-/* Grille de produits */
 .all-products {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  /* Utilise des colonnes qui s'adaptent, inspirées du format carré de la capture */
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 40px;
 }
 
-/* Loader harmonisé avec le thème orange */
 .loader-container {
   text-align: center;
   padding: 100px 0;
@@ -85,18 +81,17 @@ onMounted(() => {
   width: 40px;
   height: 40px;
   border: 4px solid #fff;
-  border-top: 4px solid #794be4; /* Orange de ta capture */
+  border-top: 4px solid #794be4; 
   border-radius: 50%;
   margin: 0 auto 20px;
   animation: spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes spin {l
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
-/* Adaptabilité mobile */
 @media (max-width: 768px) {
   .page-header h1 { font-size: 1.8rem; }
   .all-products { gap: 20px; }

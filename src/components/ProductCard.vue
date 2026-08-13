@@ -17,12 +17,16 @@ const props = defineProps({
 
     <div class="card-content">
       <h3>{{ items.title }}</h3>
-      <p>Price: {{ items.price }} $</p>
-      <p>Rating: {{ items.rating }}</p>
+      <p><strong>Price:</strong> {{ items.price }} $</p>
+      <p><strong>Rating:</strong> ⭐{{ items.rating }}</p>
     </div>
     <router-link :to="{ name: 'products-details', params: { id: items.id } }">
       <button class="details-btn">Voir les détails</button>
     </router-link>
+    <button class="details-btn1">
+      🛒
+      <span>Ajouter au panier</span>
+    </button>
   </div>
 </template>
 
@@ -36,6 +40,7 @@ const props = defineProps({
   flex-direction: column;
   transition: transform 0.3s;
   padding-bottom: 10px;
+  font-family: bai;
 }
 
 .card:hover {
@@ -45,11 +50,13 @@ const props = defineProps({
 .card-content {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 25px;
+  gap: 0.5rem;
+  padding: 15px;
   flex-grow: 1;
 }
-
+a {
+  text-decoration: none;
+}
 h3 {
   font-size: 1.4rem;
   font-weight: 900;
@@ -77,12 +84,48 @@ h3 {
   background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
   color: #fff;
   border: none;
-  padding: 20px 15px;
-  border-radius: 20px;
+  padding: 12px;
+  border-radius: 12px;
   font-weight: bold;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   cursor: pointer;
-  margin-left: 100px;
+  width: calc(100% - 30px);
+  margin: 0 auto 10px auto;
+  display: block;
+}
+.details-btn1 {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 1px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 2rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: center;
+  width: calc(50% - 30px);
+  margin: 0 auto 10px auto;
+  display: block;
+}
+
+.details-btn1 span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: small;
+  background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (max-width: 480px) {
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .card-content {
+    padding: 10px;
+  }
 }
 </style>

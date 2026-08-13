@@ -11,7 +11,7 @@ onMounted(() => {
   // On signale au parent de fermer la notification après 2 secondes
   setTimeout(() => {
     emit("close");
-  }, 5000);
+  }, 1000);
 });
 </script>
 
@@ -49,7 +49,7 @@ onMounted(() => {
 .icon {
   font-size: 1.5rem;
   /* On utilise le rose vif de ta capture pour l'icône */
-  background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+  /* background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb); */
   width: 40px;
   height: 40px;
   display: flex;

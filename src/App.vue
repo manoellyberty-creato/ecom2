@@ -2,8 +2,13 @@
 import { ref, reactive, computed } from "vue";
 import { useRouter } from "vue-router";
 import Notification from "./components/Notification.vue";
+import { authService } from "./services/authService";
 
-const router = useRouter();
+ const router = useRouter();
+    const isLoggedOut = () => {
+        authService.logOut();
+        router.push("/");
+    };
 // const isConnected = ref(false);
 // const user = ref(null);
 const panier = reactive({ cart: [] });
@@ -67,10 +72,8 @@ const clearCart = () => {
 
   // On l'ajoute à l'historique
   historique.value.unshift(nouvelleCommande);
-
   // 1. On vide le panier
   panier.cart = [];
-
   // 2. On prépare et affiche la notification
   notifyMessage.value = "Paiement réussi ! Merci de votre achat.";
   showNotify.value = true;
@@ -78,15 +81,15 @@ const clearCart = () => {
   // 3. On attend la fin de la barre de chargement (2s) avant de rediriger
   setTimeout(() => {
     showNotify.value = false;
-    router.push({ name: "Cart" });
+    router.push({ name: "Products" });
   }, 2000);
 };
 </script>
 
 <template>
-  <div>
+  <div >
     <!-- <header v-if="isConnected"> -->
-    <nav>
+    <nav v-if="!$route.meta.hideNav">
       <h1>Shoppy</h1>
       <router-link :to="{ name: 'Home' }">Accueil</router-link>
       <router-link :to="{ name: 'Products' }">Produits</router-link>
@@ -96,6 +99,7 @@ const clearCart = () => {
           {{ uniqueItemsCount }}
         </span>
       </router-link>
+      <button @click="isLoggedOut" class="logout">logout</button>
     </nav>
     <!-- </header> -->
 
@@ -105,7 +109,7 @@ const clearCart = () => {
           <Notification
             v-if="showNotify"
             :message="notifyMessage"
-            @close="showNotify = false"
+            @close="showNotify = false"  
           />
         </Transition>
         <router-view v-slot="{ Component }">
@@ -168,6 +172,7 @@ nav a {
   margin-left: 2rem;
   transition: color 0.3s ease;
   position: relative;
+  font-weight: bold;
 }
 
 nav a:hover,
@@ -209,4 +214,9 @@ main {
 .fade-leave-to {
   opacity: 0;
 }
+.logout{
+  border: none;
+  background-color: #fff;
+}
+
 </style>

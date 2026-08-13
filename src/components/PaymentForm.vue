@@ -1,12 +1,18 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 
 const emit = defineEmits(["cancel", "confirm"]);
 const isProcessing = ref(false);
 
+const cardNumber = ref("");
+
+// Logique de validation
+const isCardValid = computed(() => cardNumber.value.length === 16);
+const remainingChars = computed(() => 16 - cardNumber.value.length);
+
 const pay = () => {
+  if (!isCardValid.value) return; // Sécurité supplémentaire
   isProcessing.value = true;
-  // Simulation d'un délai bancaire de 2 secondes
   setTimeout(() => {
     isProcessing.value = false;
     emit("confirm");
@@ -18,16 +24,32 @@ const pay = () => {
   <div class="payment-container">
     <h3>Détails du paiement</h3>
     <form @submit.prevent="pay">
-      <input
-        type="text"
-        placeholder="Numéro de carte (16 chiffres)"
-        required
-        maxlength="16"
-        pattern="[0-9]{16}"
-      />
       <div class="row">
-        <input type="text" placeholder="MM/YY" required maxlength="5" />
-        <input type="text" placeholder="CVV" required maxlength="3" />
+        <input type="text" placeholder="Nom" required />
+        <input type="text" placeholder="Prenom" required />
+        <input type="email" placeholder="Email" required />
+      </div>
+      <div class="input-group">
+        <input
+          v-model="cardNumber"
+          type="text"
+          placeholder="Numéro de carte (16 chiffres)"
+          required
+          maxlength="16"
+          pattern="[0-9]{16}"
+          :class="{
+            invalid: cardNumber.length > 0 && !isCardValid,
+            valid: isCardValid,
+          }"
+        />
+
+        <p v-if="cardNumber.length > 0 && !isCardValid" class="helper-text">
+          Encore {{ remainingChars }} chiffres à saisir
+        </p>
+      </div>
+      <div class="row">
+        <input type="number" placeholder="MM/YY" required maxlength="5" />
+        <input type="number" placeholder="CVV" required maxlength="3" />
       </div>
 
       <div class="btn-group">
@@ -59,7 +81,7 @@ const pay = () => {
 
 /* Header Noir (Style "Cart View" de ton image) */
 h3 {
-  background: #1a1a1a;
+  background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
   color: #ffffff;
   margin: 0;
   padding: 30px;
@@ -90,7 +112,7 @@ input {
 
 input:focus {
   outline: none;
-  border-color: #6366f1; /* Violet de ton image */
+  /* border-color: red; */
   background: #f8fafc;
 }
 
@@ -108,7 +130,7 @@ input:focus {
 }
 
 .pay-btn {
-  background: #6366f1; /* Violet vibrant */
+  background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
   color: #ffffff;
   border: none;
   padding: 16px;
@@ -150,7 +172,37 @@ button:disabled {
   background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
 }
 
-.back-link{
-    font-size: xx-large;
+.back-link {
+  font-size: xx-large;
+}/* Rouge si incomplet */
+.invalid {
+  border-color: #ff4d4d !important;
+}
+
+/* Vert si 16 chiffres */
+.valid {
+  border-color: #2ecc71 !important;
+  box-shadow: 0 0 5px rgba(46, 204, 113, 0.2);
+}
+
+/* Style du texte d'aide */
+.helper-text {
+  font-size: 0.8rem;
+  color: #ff4d4d;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* Pour que les inputs soient bien empilés */
+.input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 </style>

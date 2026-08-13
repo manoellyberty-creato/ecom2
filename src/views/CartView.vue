@@ -9,7 +9,11 @@ const props = defineProps({
   history: Array, // Reçoit le panier de App.vue
 });
 
-const emit = defineEmits(["remove-from-cart", "update-quantity", 'payment-success']);
+const emit = defineEmits([
+  "remove-from-cart",
+  "update-quantity",
+  "payment-success",
+]);
 
 const total = computed(() => {
   return props.items
@@ -24,7 +28,18 @@ const isPaying = ref(false);
   <div class="page-container">
     <h1>Mon Panier</h1>
     <div v-if="items.length === 0">
-      <span class="panier"><svg xmlns="http://www.w3.org/2000/svg" height="200px" viewBox="0 -960 960 960" width="500px" fill="#1f1f1f"><path d="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z"/></svg></span><span class="msg">Votre panier est vide.</span>
+      <span class="panier"
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="100px"
+          viewBox="0 -960 960 960"
+          width="100px"
+          fill="#1f1f1f"
+        >
+          <path
+            d="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z"
+          /></svg></span
+      ><span class="msg">Votre panier est vide.</span>
       <router-link to="/products">Voir les produits</router-link>
     </div>
     <div v-else>
@@ -46,9 +61,7 @@ const isPaying = ref(false);
         </div>
       </div>
       <div v-else>
-        <button @click="isPaying = false" class="back-link">
-          ← 
-        </button>
+        <button @click="isPaying = false" class="back-link">←</button>
         <PaymentForm
           @cancel="isPaying = false"
           @confirm="$emit('payment-success')"
@@ -63,7 +76,7 @@ const isPaying = ref(false);
   background: white;
   border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
 /* Header Noir comme l'image */
@@ -73,7 +86,10 @@ const isPaying = ref(false);
   padding: 30px;
 }
 
-.cart-header h1 { font-size: 1.8rem; font-weight: 800; }
+.cart-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
 
 .cart-item {
   border-bottom: 1px solid #eee;
@@ -91,15 +107,13 @@ const isPaying = ref(false);
   border: none;
 }
 
-.back-link{
-    font-size: xx-large;
+.back-link {
+  border: none;
+  background-color: #f0f2f5;
+  font-size: xx-large;
 }
 
-span{
-    width: 25rem;
+span {
+  width: 20rem;
 }
-
-
-
-
 </style>

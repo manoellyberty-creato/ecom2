@@ -68,6 +68,7 @@ p {
 }
 
 .cta-button {
+  margin-top:40px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -79,13 +80,13 @@ p {
   font-weight: bold;
   font-size: 1.1rem;
   transition: all 0.3s ease;
-  box-shadow: 0 10px 20px rgba(66, 185, 131, 0.2);
+  box-shadow: 0 10px 20px rgba(139, 145, 142, 0.3);
 }
 
 .cta-button:hover {
   background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
   transform: translateY(-3px);
-  box-shadow: 0 15px 25px rgba(66, 185, 131, 0.3);
+  box-shadow: 0 15px 25px rgba(139, 145, 142, 0.3);
 }
 
 .arrow {
